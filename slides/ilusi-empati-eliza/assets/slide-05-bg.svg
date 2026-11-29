@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <rect width="1920" height="1080" fill="#FFF6D6" />
+
+  <!-- 1960s Stage Valance Scallops Along Very Top Edge (y = 0..48, well above padding 100px) -->
+  <g fill="#FFE484" stroke="#231942" stroke-width="3.5">
+    <path d="M 0 0 L 1920 0 L 1920 26 Q 1800 58 1680 26 Q 1560 58 1440 26 Q 1320 58 1200 26 Q 1080 58 960 26 Q 840 58 720 26 Q 600 58 480 26 Q 360 58 240 26 Q 120 58 0 26 Z" />
+  </g>
+
+  <!-- Left Backdrop Circle Behind the Simulated-Empathy Diagram -->
+  <circle cx="390" cy="585" r="290" fill="#FFE484" opacity="0.65" />
+
+  <!-- Cartoon Megaphone / Fluent Ribbon in Bottom-Right Corner -->
+  <g transform="translate(1705, 875)">
+    <path d="M 18 52 L 96 16 L 96 96 L 18 66 Z" fill="#FF8524" stroke="#231942" stroke-width="4.5" stroke-linejoin="round" />
+    <rect x="4" y="46" width="18" height="26" rx="5" fill="#00BBF9" stroke="#231942" stroke-width="4" />
+    <path d="M 114 34 Q 132 56 114 78" fill="none" stroke="#231942" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M 130 20 Q 156 56 130 92" fill="none" stroke="#00BBF9" stroke-width="4.5" stroke-linecap="round" />
+  </g>
+
+  <rect x="28" y="28" width="1864" height="1024" rx="22" fill="none" stroke="#231942" stroke-width="4" opacity="0.22" />
+</svg>

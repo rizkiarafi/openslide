@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <rect width="1920" height="1080" fill="#FFF6D6" />
+
+  <!-- Subtle Split Horizon Echoing Asymmetric Seesaw -->
+  <polygon points="0,0 520,0 320,210 0,210" fill="#FFE484" opacity="0.6" />
+  <polygon points="1540,1080 1920,760 1920,1080" fill="#FFE484" opacity="0.65" />
+
+  <!-- Top-Right Illustration: Probability Dice & Cold Token Counter -->
+  <g transform="translate(1660, 58)">
+    <rect x="6" y="6" width="84" height="84" rx="16" fill="#231942" />
+    <rect x="0" y="0" width="84" height="84" rx="16" fill="#00BBF9" stroke="#231942" stroke-width="4.5" />
+    <circle cx="24" cy="24" r="7" fill="#231942" />
+    <circle cx="42" cy="42" r="7" fill="#231942" />
+    <circle cx="60" cy="60" r="7" fill="#231942" />
+    <rect x="98" y="28" width="84" height="84" rx="16" fill="#231942" />
+    <rect x="92" y="22" width="84" height="84" rx="16" fill="#FFFDF7" stroke="#231942" stroke-width="4.5" />
+    <text x="134" y="76" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="32" fill="#231942">P(w)</text>
+  </g>
+
+  <!-- Bottom-Right Corner: Classic Cartoon Horseshoe Magnet (Manipulation Pull) -->
+  <g transform="translate(1730, 850) rotate(-22)">
+    <path d="M 20 20 L 20 88 C 20 128 100 128 100 88 L 100 20 L 74 20 L 74 84 C 74 98 46 98 46 84 L 46 20 Z" fill="#FF8524" stroke="#231942" stroke-width="5" stroke-linejoin="round" />
+    <rect x="20" y="14" width="26" height="18" fill="#FFFDF7" stroke="#231942" stroke-width="4.5" />
+    <rect x="74" y="14" width="26" height="18" fill="#FFFDF7" stroke="#231942" stroke-width="4.5" />
+  </g>
+
+  <rect x="28" y="28" width="1864" height="1024" rx="22" fill="none" stroke="#231942" stroke-width="4" opacity="0.22" />
+</svg>

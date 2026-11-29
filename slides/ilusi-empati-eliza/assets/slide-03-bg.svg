@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <rect width="1920" height="1080" fill="#FFF6D6" />
+
+  <!-- Mid-Century Swooshes -->
+  <path d="M 1480 0 L 1920 0 L 1920 460 Q 1650 380 1480 0 Z" fill="#FFE484" opacity="0.65" />
+  <ellipse cx="180" cy="1020" rx="310" ry="120" fill="#FFE484" opacity="0.6" />
+
+  <!-- Top-Right Cartoon Motif: Mechanical Gear Wearing a Friendly Human Mask -->
+  <g transform="translate(1645, 72)">
+    <!-- Gear Behind -->
+    <circle cx="118" cy="108" r="68" fill="#00BBF9" stroke="#231942" stroke-width="5" />
+    <rect x="104" y="22" width="28" height="24" rx="5" fill="#00BBF9" stroke="#231942" stroke-width="4.5" />
+    <rect x="104" y="170" width="28" height="24" rx="5" fill="#00BBF9" stroke="#231942" stroke-width="4.5" />
+    <rect x="32" y="94" width="24" height="28" rx="5" fill="#00BBF9" stroke="#231942" stroke-width="4.5" />
+    <rect x="180" y="94" width="24" height="28" rx="5" fill="#00BBF9" stroke="#231942" stroke-width="4.5" />
+    <!-- Friendly Cartoon Paper Mask Held in Front -->
+    <path d="M 38 78 Q 88 54 138 78 L 138 148 Q 88 184 38 148 Z" fill="#FFFDF7" stroke="#231942" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 58 106 Q 68 96 78 106" fill="none" stroke="#231942" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M 98 106 Q 108 96 118 106" fill="none" stroke="#231942" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M 64 134 Q 88 154 112 134" fill="none" stroke="#FF8524" stroke-width="5.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Bottom-Left Cartoon Speech Tail Accent -->
+  <g transform="translate(42, 868)">
+    <rect x="6" y="6" width="112" height="68" rx="20" fill="#231942" />
+    <rect x="0" y="0" width="112" height="68" rx="20" fill="#00BBF9" stroke="#231942" stroke-width="4.5" />
+    <circle cx="34" cy="34" r="7" fill="#231942" />
+    <circle cx="56" cy="34" r="7" fill="#231942" />
+    <circle cx="78" cy="34" r="7" fill="#231942" />
+  </g>
+
+  <rect x="28" y="28" width="1864" height="1024" rx="22" fill="none" stroke="#231942" stroke-width="4" opacity="0.22" />
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- 1966 Animation Cel Base -->
+  <rect width="1920" height="1080" fill="#FFF6D6" />
+
+  <!-- Subtle Mid-Century Cel Framing Shapes (Left Reading Zone stays clean #FFF6D6) -->
+  <path d="M 0 0 L 420 0 Q 340 130 0 190 Z" fill="#FFE484" opacity="0.65" />
+  <path d="M 0 900 Q 380 930 560 1080 L 0 1080 Z" fill="#FFE484" opacity="0.55" />
+
+  <!-- Right Stage Backdrop: Warm Mustard & Cyan Retro Shapes -->
+  <circle cx="1470" cy="530" r="410" fill="#FFE484" stroke="#231942" stroke-width="5" />
+  <circle cx="1484" cy="544" r="410" fill="none" stroke="#231942" stroke-width="3" stroke-dasharray="14 12" opacity="0.35" />
+
+  <!-- 1960s Atomic Starbursts -->
+  <g stroke="#231942" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 1110 170 L 1122 204 L 1158 216 L 1122 228 L 1110 262 L 1098 228 L 1062 216 L 1098 204 Z" fill="#00BBF9" />
+    <path d="M 1810 210 L 1820 236 L 1846 246 L 1820 256 L 1810 282 L 1800 256 L 1774 246 L 1800 236 Z" fill="#FF8524" />
+    <path d="M 1805 845 L 1815 871 L 1841 881 L 1815 891 L 1805 917 L 1795 891 L 1769 881 L 1795 871 Z" fill="#00BBF9" />
+  </g>
+
+  <!-- Illustration: Human Silhouette & Digital Circuit Head Gazing Through a 1960s Mirror -->
+  <!-- Mirror Stand Base -->
+  <rect x="1390" y="885" width="170" height="28" rx="12" fill="#231942" />
+  <rect x="1378" y="873" width="170" height="28" rx="12" fill="#FF8524" stroke="#231942" stroke-width="5" />
+  <rect x="1450" y="810" width="26" height="68" fill="#FF8524" stroke="#231942" stroke-width="5" />
+
+  <!-- Mirror Outer Frame Shadow & Body -->
+  <rect x="1376" y="212" width="220" height="610" rx="110" fill="#231942" />
+  <rect x="1364" y="200" width="220" height="610" rx="110" fill="#FF8524" stroke="#231942" stroke-width="6" />
+  <!-- Mirror Glass (Split Cyan Digital Reflection) -->
+  <rect x="1388" y="226" width="172" height="558" rx="86" fill="#00BBF9" stroke="#231942" stroke-width="5" />
+  <!-- Cartoon Glass Shine Streaks -->
+  <line x1="1418" y1="280" x2="1465" y2="238" stroke="#FFFDF7" stroke-width="7" stroke-linecap="round" />
+  <line x1="1415" y1="312" x2="1488" y2="246" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round" />
+
+  <!-- LEFT OF MIRROR: Stylized Retro Cartoon Human Head Silhouette Looking Right -->
+  <g>
+    <!-- Hard Ink Shadow -->
+    <path d="M 1148 730 C 1148 640 1185 605 1218 590 C 1182 560 1168 505 1176 445 C 1186 372 1248 334 1312 350 C 1352 360 1374 392 1378 428 L 1404 468 L 1380 482 C 1382 508 1376 532 1358 548 C 1340 564 1314 568 1296 566 L 1304 615 C 1338 634 1356 675 1356 730 Z" fill="#231942" transform="translate(8,8)" />
+    <!-- Warm Ivory Human Profile -->
+    <path d="M 1148 730 C 1148 640 1185 605 1218 590 C 1182 560 1168 505 1176 445 C 1186 372 1248 334 1312 350 C 1352 360 1374 392 1378 428 L 1404 468 L 1380 482 C 1382 508 1376 532 1358 548 C 1340 564 1314 568 1296 566 L 1304 615 C 1338 634 1356 675 1356 730 Z" fill="#FFFDF7" stroke="#231942" stroke-width="6" stroke-linejoin="round" />
+    <!-- Expressive Cartoon Eye & Warm Heart Thought -->
+    <circle cx="1346" cy="442" r="9" fill="#231942" />
+    <path d="M 1332 422 Q 1348 412 1362 424" fill="none" stroke="#231942" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M 1342 516 Q 1360 524 1370 512" fill="none" stroke="#231942" stroke-width="4.5" stroke-linecap="round" />
+    <!-- Warm Organic Brain/Heart Emblem Inside Human Head -->
+    <path d="M 1260 448 C 1260 430 1236 422 1226 438 C 1216 422 1192 430 1192 448 C 1192 470 1226 490 1226 490 C 1226 490 1260 470 1260 448 Z" fill="#FF8524" stroke="#231942" stroke-width="4.5" />
+  </g>
+
+  <!-- RIGHT / REFLECTED SIDE: Cartoon Robot & Circuit Network Gazing Left -->
+  <g>
+    <!-- Circuit Antenna -->
+    <line x1="1665" y1="340" x2="1665" y2="292" stroke="#231942" stroke-width="6" stroke-linecap="round" />
+    <circle cx="1665" cy="280" r="16" fill="#FF8524" stroke="#231942" stroke-width="5" />
+    <!-- Robot Head Shadow -->
+    <path d="M 1598 730 L 1598 625 L 1632 605 L 1632 566 L 1582 566 C 1564 566 1552 552 1552 534 L 1552 490 L 1528 474 L 1552 440 L 1552 382 C 1552 356 1574 340 1600 340 L 1732 340 C 1762 340 1782 362 1782 392 L 1782 528 C 1782 554 1764 566 1738 566 L 1704 566 L 1704 605 L 1756 628 L 1756 730 Z" fill="#231942" transform="translate(8,8)" />
+    <!-- Robot Head Body -->
+    <path d="M 1598 730 L 1598 625 L 1632 605 L 1632 566 L 1582 566 C 1564 566 1552 552 1552 534 L 1552 490 L 1528 474 L 1552 440 L 1552 382 C 1552 356 1574 340 1600 340 L 1732 340 C 1762 340 1782 362 1782 392 L 1782 528 C 1782 554 1764 566 1738 566 L 1704 566 L 1704 605 L 1756 628 L 1756 730 Z" fill="#00BBF9" stroke="#231942" stroke-width="6" stroke-linejoin="round" />
+    <!-- Robot Eye Visor -->
+    <rect x="1572" y="416" width="54" height="36" rx="10" fill="#FFFDF7" stroke="#231942" stroke-width="4.5" />
+    <circle cx="1590" cy="434" r="8" fill="#231942" />
+    <!-- Digital Circuit Nodes Inside Robot Head -->
+    <g stroke="#231942" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="1654,402 1696,402 1718,426 1750,426" />
+      <polyline points="1648,468 1688,468 1710,502 1744,502" />
+      <line x1="1688" y1="468" x2="1736" y2="468" />
+    </g>
+    <circle cx="1654" cy="402" r="9" fill="#FFE484" stroke="#231942" stroke-width="4" />
+    <circle cx="1750" cy="426" r="9" fill="#FF8524" stroke="#231942" stroke-width="4" />
+    <circle cx="1648" cy="468" r="9" fill="#FFFDF7" stroke="#231942" stroke-width="4" />
+    <circle cx="1744" cy="502" r="9" fill="#FFE484" stroke="#231942" stroke-width="4" />
+    <!-- Mechanical Smile Grill -->
+    <rect x="1574" y="502" width="52" height="22" rx="6" fill="#FFE484" stroke="#231942" stroke-width="4" />
+    <line x1="1591" y1="502" x2="1591" y2="524" stroke="#231942" stroke-width="3.5" />
+    <line x1="1609" y1="502" x2="1609" y2="524" stroke="#231942" stroke-width="3.5" />
+  </g>
+
+  <!-- Gaze Dotted Line Across Mirror Glass -->
+  <line x1="1384" y1="440" x2="1560" y2="440" stroke="#231942" stroke-width="4" stroke-dasharray="10 10" />
+
+  <!-- Outer Cartoon Cel Frame Rule -->
+  <rect x="28" y="28" width="1864" height="1024" rx="22" fill="none" stroke="#231942" stroke-width="4" opacity="0.22" />
+</svg>
