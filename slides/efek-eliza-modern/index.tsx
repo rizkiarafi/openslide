@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { DesignSystem, Page, SlideMeta, SlideTransition } from '@open-slide/core';
-import { Step, Steps, useSlidePageNumber } from '@open-slide/core';
+import { Step, Steps, useIsActivePage, useSlidePageNumber } from '@open-slide/core';
 
 import bg01 from './assets/bg-01-cover.svg';
 import bg02 from './assets/bg-02-1966.svg';
@@ -45,23 +45,83 @@ if (typeof document !== 'undefined') {
   if (link.href !== FONT_HREF) link.href = FONT_HREF;
 }
 
-// Module-level subtle cartoon keyframes (slide-keyed, create-or-update)
+// Module-level Pop-Art cartoon animations + per-point Step spring transitions
 const STYLE_ID = 'osd-styles-efek-eliza-modern';
 const css = `
 @keyframes eliza-bob {
   0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
-  50% { transform: translateY(-6px) rotate(1.5deg); }
+  50% { transform: translateY(-7px) rotate(1.5deg); }
+}
+@keyframes eliza-wiggle {
+  0%, 100% { transform: rotate(-1.5deg) scale(1); }
+  50% { transform: rotate(1.5deg) scale(1.03); }
 }
 @keyframes eliza-dot {
   0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
-  40% { transform: translateY(-6px); opacity: 1; }
+  40% { transform: translateY(-7px); opacity: 1; }
 }
-.eliza-bob { animation: eliza-bob 3.6s ease-in-out infinite; }
-.eliza-dot-1 { animation: eliza-dot 1.4s ease-in-out infinite 0s; }
-.eliza-dot-2 { animation: eliza-dot 1.4s ease-in-out infinite 0.2s; }
-.eliza-dot-3 { animation: eliza-dot 1.4s ease-in-out infinite 0.4s; }
+@keyframes eliza-badge-pop {
+  0% { opacity: 0; transform: translateY(-14px) scale(0.84) rotate(-4deg); }
+  65% { opacity: 1; transform: translateY(2px) scale(1.05) rotate(1deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+@keyframes eliza-title-in {
+  0% { opacity: 0; transform: translateY(18px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes eliza-accent-pulse {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(1.14); }
+}
+@keyframes eliza-sticker-pop {
+  0% { opacity: 0; transform: scale(0.86) rotate(-3deg); }
+  70% { opacity: 1; transform: scale(1.04) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.eliza-slide .eliza-bob { animation: eliza-bob 3.4s ease-in-out infinite; }
+.eliza-slide .eliza-wiggle { animation: eliza-wiggle 2.8s ease-in-out infinite; }
+.eliza-slide .eliza-dot-1 { animation: eliza-dot 1.3s ease-in-out infinite 0s; }
+.eliza-slide .eliza-dot-2 { animation: eliza-dot 1.3s ease-in-out infinite 0.18s; }
+.eliza-slide .eliza-dot-3 { animation: eliza-dot 1.3s ease-in-out infinite 0.36s; }
+.eliza-slide .eliza-accent-bar { animation: eliza-accent-pulse 2.6s ease-in-out infinite; transform-origin: right center; }
+
+/* Slide-entry choreography when page becomes active */
+.eliza-slide.eliza-active .eliza-header-badge {
+  animation: eliza-badge-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.eliza-slide.eliza-active .eliza-header-title {
+  animation: eliza-title-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+.eliza-slide.eliza-active .eliza-hero-sticker {
+  animation: eliza-sticker-pop 480ms cubic-bezier(0.34, 1.56, 0.64, 1) 140ms both;
+}
+
+/* Per-point Step spring transitions (fires on every → / Space reveal!) */
+.eliza-slide [data-osd-step="pending"] > * {
+  transform: translateY(24px) scale(0.94);
+}
+.eliza-slide [data-osd-step="revealed"] > * {
+  transform: translateY(0) scale(1);
+  transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .eliza-bob, .eliza-dot-1, .eliza-dot-2, .eliza-dot-3 { animation: none; }
+  .eliza-slide .eliza-bob,
+  .eliza-slide .eliza-wiggle,
+  .eliza-slide .eliza-dot-1,
+  .eliza-slide .eliza-dot-2,
+  .eliza-slide .eliza-dot-3,
+  .eliza-slide .eliza-accent-bar,
+  .eliza-slide.eliza-active .eliza-header-badge,
+  .eliza-slide.eliza-active .eliza-header-title,
+  .eliza-slide.eliza-active .eliza-hero-sticker {
+    animation: none !important;
+  }
+  .eliza-slide [data-osd-step] > * {
+    transform: none !important;
+    transition: none !important;
+  }
 }
 `;
 if (typeof document !== 'undefined') {
@@ -114,13 +174,16 @@ const ComicBadge = ({
   bg = SUN,
   color = INK,
   rotate = 0,
+  className,
 }: {
   label: string;
   bg?: string;
   color?: string;
   rotate?: number;
+  className?: string;
 }) => (
   <div
+    className={className}
     style={{
       display: 'inline-flex',
       alignItems: 'center',
@@ -140,6 +203,46 @@ const ComicBadge = ({
     }}
   >
     {label}
+  </div>
+);
+
+const PointChip = ({
+  text,
+  bg = '#FFF8E1',
+  dotColor = CORAL,
+}: {
+  text: ReactNode;
+  bg?: string;
+  dotColor?: string;
+}) => (
+  <div
+    style={{
+      display: 'flex',
+      alignItems: 'flex-start',
+      gap: 14,
+      padding: '14px 20px',
+      background: bg,
+      border: `3px solid ${INK}`,
+      borderRadius: 16,
+      boxShadow: `4px 4px 0 ${INK}`,
+      fontSize: 27,
+      lineHeight: 1.42,
+      color: INK,
+      fontWeight: 600,
+    }}
+  >
+    <span
+      style={{
+        width: 14,
+        height: 14,
+        marginTop: 11,
+        borderRadius: '50%',
+        background: dotColor,
+        border: `3px solid ${INK}`,
+        flexShrink: 0,
+      }}
+    />
+    <span>{text}</span>
   </div>
 );
 
@@ -199,49 +302,53 @@ const SlideShell = ({
   bgImage: string;
   footerTag?: string;
   children: ReactNode;
-}) => (
-  <div
-    style={{
-      position: 'relative',
-      width: '100%',
-      height: '100%',
-      background: 'var(--osd-bg)',
-      color: 'var(--osd-text)',
-      fontFamily: 'var(--osd-font-body)',
-      boxSizing: 'border-box',
-    }}
-  >
-    <img
-      src={bgImage}
-      alt=""
-      aria-hidden="true"
-      style={{
-        position: 'absolute',
-        inset: 0,
-        width: '100%',
-        height: '100%',
-        objectFit: 'cover',
-        pointerEvents: 'none',
-        zIndex: 0,
-      }}
-    />
+}) => {
+  const isActive = useIsActivePage();
+  return (
     <div
+      className={isActive ? 'eliza-slide eliza-active' : 'eliza-slide'}
       style={{
         position: 'relative',
-        zIndex: 2,
         width: '100%',
         height: '100%',
-        padding: '100px 110px 116px 110px',
+        background: 'var(--osd-bg)',
+        color: 'var(--osd-text)',
+        fontFamily: 'var(--osd-font-body)',
         boxSizing: 'border-box',
-        display: 'flex',
-        flexDirection: 'column',
       }}
     >
-      {children}
+      <img
+        src={bgImage}
+        alt=""
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          pointerEvents: 'none',
+          zIndex: 0,
+        }}
+      />
+      <div
+        style={{
+          position: 'relative',
+          zIndex: 2,
+          width: '100%',
+          height: '100%',
+          padding: '100px 110px 116px 110px',
+          boxSizing: 'border-box',
+          display: 'flex',
+          flexDirection: 'column',
+        }}
+      >
+        {children}
+      </div>
+      <ComicFooter tag={footerTag} />
     </div>
-    <ComicFooter tag={footerTag} />
-  </div>
-);
+  );
+};
 
 const SlideHeader = ({
   eyebrow,
@@ -256,15 +363,21 @@ const SlideHeader = ({
   title: string;
   maxWidth?: number;
 }) => (
-  <div style={{ marginBottom: 36, maxWidth }}>
-    <ComicBadge label={eyebrow} bg={eyebrowBg} color={eyebrowColor} />
+  <div style={{ marginBottom: 32, maxWidth }}>
+    <ComicBadge
+      className="eliza-header-badge"
+      label={eyebrow}
+      bg={eyebrowBg}
+      color={eyebrowColor}
+    />
     <h2
+      className="eliza-header-title"
       style={{
         fontFamily: 'var(--osd-font-display)',
-        fontSize: 64,
+        fontSize: 62,
         fontWeight: 700,
         lineHeight: 1.12,
-        margin: '18px 0 0 0',
+        margin: '16px 0 0 0',
         color: INK,
         textShadow: `3px 3px 0 ${PAPER}`,
       }}
@@ -299,7 +412,7 @@ const ComicCard = ({
       border: `5px solid ${INK}`,
       borderRadius: 'var(--osd-radius)',
       boxShadow: `9px 9px 0 ${INK}`,
-      padding: '32px 36px',
+      padding: '28px 34px',
       display: 'flex',
       flexDirection: 'column',
       gap: 16,
@@ -325,6 +438,7 @@ const ComicCard = ({
         {tag}
       </span>
       <span
+        className="eliza-accent-bar"
         style={{
           width: 44,
           height: 12,
@@ -338,7 +452,7 @@ const ComicCard = ({
     <h3
       style={{
         fontFamily: 'var(--osd-font-display)',
-        fontSize: 38,
+        fontSize: 36,
         fontWeight: 700,
         lineHeight: 1.18,
         margin: 0,
@@ -350,7 +464,7 @@ const ComicCard = ({
     <div
       style={{
         fontSize: 'var(--osd-size-body)',
-        lineHeight: 1.48,
+        lineHeight: 1.46,
         color: MUTED,
         fontWeight: 500,
       }}
@@ -376,10 +490,17 @@ const Slide01Cover: Page = () => (
       }}
     >
       <div className="eliza-bob" style={{ alignSelf: 'flex-start' }}>
-        <ComicBadge label="ANTROPOMORFISME AI" bg={CORAL} color={PAPER} rotate={-2} />
+        <ComicBadge
+          className="eliza-header-badge"
+          label="ANTROPOMORFISME AI"
+          bg={CORAL}
+          color={PAPER}
+          rotate={-2}
+        />
       </div>
 
       <h1
+        className="eliza-header-title"
         style={{
           fontFamily: 'var(--osd-font-display)',
           fontSize: 'var(--osd-size-hero)',
@@ -393,6 +514,7 @@ const Slide01Cover: Page = () => (
         Efek ELIZA Modern:
         <br />
         <span
+          className="eliza-hero-sticker"
           style={{
             display: 'inline-block',
             background: SUN,
@@ -409,23 +531,27 @@ const Slide01Cover: Page = () => (
         </span>
       </h1>
 
-      <div
-        style={{
-          background: PAPER,
-          border: `5px solid ${INK}`,
-          borderRadius: 'var(--osd-radius)',
-          boxShadow: `8px 8px 0 ${INK}`,
-          padding: '24px 32px',
-          maxWidth: 880,
-        }}
-      >
-        <p style={{ margin: 0, fontSize: 33, fontWeight: 700, lineHeight: 1.4, color: INK }}>
-          Memahami Psikologi Antropomorfisme dalam Interaksi Manusia dan Mesin
-        </p>
-        <p style={{ margin: '10px 0 0 0', fontSize: 27, fontWeight: 500, color: MUTED }}>
-          Mengapa otak manusia memperlakukan algoritma selayaknya manusia?
-        </p>
-      </div>
+      <Steps>
+        <Step duration={340}>
+          <div
+            style={{
+              background: PAPER,
+              border: `5px solid ${INK}`,
+              borderRadius: 'var(--osd-radius)',
+              boxShadow: `8px 8px 0 ${INK}`,
+              padding: '24px 32px',
+              maxWidth: 880,
+            }}
+          >
+            <p style={{ margin: 0, fontSize: 33, fontWeight: 700, lineHeight: 1.4, color: INK }}>
+              Memahami Psikologi Antropomorfisme dalam Interaksi Manusia dan Mesin
+            </p>
+            <p style={{ margin: '10px 0 0 0', fontSize: 27, fontWeight: 500, color: MUTED }}>
+              Mengapa otak manusia memperlakukan algoritma selayaknya manusia?
+            </p>
+          </div>
+        </Step>
+      </Steps>
     </div>
   </SlideShell>
 );
@@ -445,59 +571,92 @@ const Slide02Sejarah1966: Page = () => (
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: '1.1fr 0.9fr',
+        gridTemplateColumns: '1.05fr 0.95fr',
         gap: 36,
-        maxWidth: 1320,
+        maxWidth: 1340,
         alignItems: 'stretch',
       }}
     >
-      <Steps>
-        <Step>
-          <ComicCard
-            tag="ASAL USUL • MIT 1966"
-            tagBg={SUN}
-            accentBar={MINT}
-            title="Skrip Psikoterapis Sederhana"
-            minHeight={480}
-            body={
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-                <p style={{ margin: 0 }}>
-                  Diciptakan oleh ilmuwan komputer MIT, <strong>Joseph Weizenbaum</strong>.
-                </p>
-                <p style={{ margin: 0 }}>
-                  Program teks sederhana yang meniru terapis dengan{' '}
-                  <strong>membalikkan kalimat pengguna</strong> menjadi pertanyaan baru.
-                </p>
-              </div>
-            }
-          />
-        </Step>
-      </Steps>
+      <ComicCard
+        tag="ASAL USUL • MIT 1966"
+        tagBg={SUN}
+        accentBar={MINT}
+        title="Skrip Psikoterapis Sederhana"
+        minHeight={500}
+        body={
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 6 }}>
+            <Steps>
+              <Step duration={340}>
+                <PointChip
+                  bg="#E6FBF4"
+                  dotColor={MINT}
+                  text={
+                    <>
+                      Diciptakan ilmuwan komputer MIT, <strong>Joseph Weizenbaum</strong>.
+                    </>
+                  }
+                />
+              </Step>
+              <Step duration={340}>
+                <div style={{ marginTop: 16 }}>
+                  <PointChip
+                    bg="#FFF8E1"
+                    dotColor={SUN}
+                    text={
+                      <>
+                        Meniru psikoterapis dengan <strong>membalikkan kalimat pengguna</strong>{' '}
+                        menjadi pertanyaan.
+                      </>
+                    }
+                  />
+                </div>
+              </Step>
+            </Steps>
+          </div>
+        }
+      />
 
-      <Steps>
-        <Step>
-          <ComicCard
-            tag="TEMUAN MENGEJUTKAN"
-            tagBg={CORAL}
-            tagColor={PAPER}
-            accentBar={PURPLE}
-            bg="#FFF8E1"
-            title="Tahu Itu Mesin, Tetap Curhat"
-            minHeight={480}
-            body={
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-                <p style={{ margin: 0 }}>
-                  Meski pengguna sadar ELIZA hanyalah <strong>skrip komputer sederhana</strong>,
-                  mereka tetap mencurahkan rahasia pribadi.
-                </p>
-                <p style={{ margin: 0, fontWeight: 700, color: INK }}>
-                  Pengguna sungguh-sungguh merasa &ldquo;didengar dan dipahami&rdquo;.
-                </p>
-              </div>
-            }
-          />
-        </Step>
-      </Steps>
+      <ComicCard
+        tag="TEMUAN MENGEJUTKAN"
+        tagBg={CORAL}
+        tagColor={PAPER}
+        accentBar={PURPLE}
+        bg="#FFF8E1"
+        title="Tahu Itu Mesin, Tetap Curhat"
+        minHeight={500}
+        body={
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 6 }}>
+            <Steps>
+              <Step duration={340}>
+                <PointChip
+                  bg={PAPER}
+                  dotColor={CORAL}
+                  text={
+                    <>
+                      Meski tahu ELIZA hanya <strong>skrip sederhana</strong>, pengguna tetap
+                      mencurahkan rahasia pribadi.
+                    </>
+                  }
+                />
+              </Step>
+              <Step duration={340}>
+                <div style={{ marginTop: 16 }}>
+                  <PointChip
+                    bg="#FFE4EC"
+                    dotColor={PURPLE}
+                    text={
+                      <>
+                        Mereka sungguh-sungguh merasa{' '}
+                        <strong>&ldquo;didengar dan dipahami&rdquo;</strong>.
+                      </>
+                    }
+                  />
+                </div>
+              </Step>
+            </Steps>
+          </div>
+        }
+      />
     </div>
   </SlideShell>
 );
@@ -515,9 +674,9 @@ const Slide03Antropomorfisme: Page = () => (
       maxWidth={1280}
     />
 
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 32, maxWidth: 1220 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 28, maxWidth: 1220 }}>
       <Steps>
-        <Step>
+        <Step duration={340}>
           <ComicCard
             tag="DEFINISI PSIKOLOGIS"
             tagBg={SUN}
@@ -532,21 +691,23 @@ const Slide03Antropomorfisme: Page = () => (
             }
           />
         </Step>
-        <Step>
-          <ComicCard
-            tag="PERGESERAN ERA"
-            tagBg={SKY}
-            accentBar={PURPLE}
-            bg="#FFF8E1"
-            title="Dari Skrip Kaku 1960-an ke LLM Modern"
-            body={
-              <p style={{ margin: 0 }}>
-                Jika skrip kaku tahun 1960-an saja mampu menipu otak manusia,{' '}
-                <strong>model bahasa modern (LLM)</strong> dengan bahasa alami jauh lebih
-                persuasif dan meyakinkan.
-              </p>
-            }
-          />
+        <Step duration={340}>
+          <div style={{ marginTop: 28 }}>
+            <ComicCard
+              tag="PERGESERAN ERA"
+              tagBg={SKY}
+              accentBar={PURPLE}
+              bg="#FFF8E1"
+              title="Dari Skrip Kaku 1960-an ke LLM Modern"
+              body={
+                <p style={{ margin: 0 }}>
+                  Jika skrip kaku tahun 1960-an saja mampu menipu otak manusia,{' '}
+                  <strong>model bahasa modern (LLM)</strong> dengan bahasa alami jauh lebih
+                  persuasif dan meyakinkan.
+                </p>
+              }
+            />
+          </div>
         </Step>
       </Steps>
     </div>
@@ -574,13 +735,13 @@ const Slide04MekanismePsikologis: Page = () => (
       }}
     >
       <Steps>
-        <Step>
+        <Step duration={340}>
           <ComicCard
             tag="BIAS EVOLUSIONER"
             tagBg={SUN}
             accentBar={CORAL}
             title="Hyperactive Agency Detection"
-            minHeight={490}
+            minHeight={495}
             body={
               <p style={{ margin: 0 }}>
                 Otak manusia terprogram mendeteksi <strong>&ldquo;niat&rdquo; dan &ldquo;sosok&rdquo;</strong>{' '}
@@ -592,14 +753,14 @@ const Slide04MekanismePsikologis: Page = () => (
       </Steps>
 
       <Steps>
-        <Step>
+        <Step duration={340}>
           <ComicCard
             tag="ISYARAT SOSIAL"
             tagBg={CORAL}
             tagColor={PAPER}
             accentBar={SKY}
             title="Social Cues Bahasa"
-            minHeight={490}
+            minHeight={495}
             body={
               <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
                 <p style={{ margin: 0 }}>
@@ -615,6 +776,7 @@ const Slide04MekanismePsikologis: Page = () => (
                     background: '#E0F4FF',
                     border: `3px solid ${INK}`,
                     borderRadius: 999,
+                    boxShadow: `4px 4px 0 ${INK}`,
                     alignSelf: 'flex-start',
                   }}
                 >
@@ -641,14 +803,14 @@ const Slide04MekanismePsikologis: Page = () => (
       </Steps>
 
       <Steps>
-        <Step>
+        <Step duration={340}>
           <ComicCard
             tag="TEORI CASA"
             tagBg={PURPLE}
             tagColor={PAPER}
             accentBar={MINT}
             title="Computers Are Social Actors"
-            minHeight={490}
+            minHeight={495}
             body={
               <p style={{ margin: 0 }}>
                 Manusia secara tidak sadar menerapkan <strong>aturan kesopanan dan empati sosial</strong>{' '}
@@ -683,7 +845,7 @@ const Slide05PemicuGenAI: Page = () => (
       }}
     >
       <Steps>
-        <Step>
+        <Step duration={340}>
           <ComicCard
             tag="PEMICU 01"
             tagBg={SUN}
@@ -701,7 +863,7 @@ const Slide05PemicuGenAI: Page = () => (
       </Steps>
 
       <Steps>
-        <Step>
+        <Step duration={340}>
           <ComicCard
             tag="PEMICU 02"
             tagBg={MINT}
@@ -719,7 +881,7 @@ const Slide05PemicuGenAI: Page = () => (
       </Steps>
 
       <Steps>
-        <Step>
+        <Step duration={340}>
           <ComicCard
             tag="PEMICU 03"
             tagBg={PURPLE}
@@ -729,7 +891,19 @@ const Slide05PemicuGenAI: Page = () => (
             minHeight={500}
             body={
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                <p style={{ margin: 0, fontStyle: 'italic', color: INK, fontWeight: 700 }}>
+                <p
+                  style={{
+                    margin: 0,
+                    padding: '12px 16px',
+                    background: '#FFE4EC',
+                    border: `3px solid ${INK}`,
+                    borderRadius: 14,
+                    fontStyle: 'italic',
+                    color: INK,
+                    fontWeight: 700,
+                    fontSize: 26,
+                  }}
+                >
                   &ldquo;Saya mengerti betapa beratnya perasaanmu.&rdquo;
                 </p>
                 <p style={{ margin: 0 }}>
@@ -767,38 +941,52 @@ const Slide06RisikoKognitif: Page = () => (
       }}
     >
       <Steps>
-        <Step>
+        <Step duration={340}>
           <ComicCard
             tag="BAHAYA 01 • OVER-TRUST"
             tagBg={SUN}
             accentBar={CORAL}
             title="Percaya pada Halusinasi AI"
-            minHeight={460}
+            minHeight={470}
             body={
-              <p style={{ margin: 0 }}>
-                Kecenderungan mempercayai informasi yang salah (<strong>halusinasi AI</strong>)
-                hanya karena disampaikan dengan nada yang meyakinkan, sopan, dan ramah.
-              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+                <p style={{ margin: 0 }}>
+                  Kecenderungan mempercayai informasi yang salah (<strong>halusinasi AI</strong>)
+                  hanya karena disampaikan dengan nada yang meyakinkan dan ramah.
+                </p>
+                <PointChip
+                  bg="#FFE4EC"
+                  dotColor={CORAL}
+                  text="Nada sopan ≠ fakta yang terverifikasi."
+                />
+              </div>
             }
           />
         </Step>
       </Steps>
 
       <Steps>
-        <Step>
+        <Step duration={340}>
           <ComicCard
             tag="BAHAYA 02 • SIKAP KRITIS"
             tagBg={PURPLE}
             tagColor={PAPER}
             accentBar={SKY}
             bg="#FFF8E1"
-            title="Berhenti Memverifikasi Fakta"
-            minHeight={460}
+            title="Penurunan Sikap Kritis"
+            minHeight={470}
             body={
-              <p style={{ margin: 0 }}>
-                Pengguna menurunkan kewaspadaan karena memperlakukan AI layaknya{' '}
-                <strong>&ldquo;teman pintar&rdquo;</strong> yang selalu berniat baik dan akurat.
-              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+                <p style={{ margin: 0 }}>
+                  Pengguna berhenti memverifikasi fakta karena memperlakukan AI seperti{' '}
+                  <strong>&ldquo;teman pintar&rdquo;</strong> yang selalu berniat baik.
+                </p>
+                <PointChip
+                  bg={PAPER}
+                  dotColor={PURPLE}
+                  text="Verifikasi sumber tetap wajib dilakukan manusia."
+                />
+              </div>
             }
           />
         </Step>
@@ -827,43 +1015,71 @@ const Slide07RisikoEmosional: Page = () => (
         alignItems: 'stretch',
       }}
     >
-      <Steps>
-        <Step>
-          <ComicCard
-            tag="SISI MANUSIA • ASIMETRI EMOSIONAL"
-            tagBg={CORAL}
-            tagColor={PAPER}
-            accentBar={SUN}
-            title="Investasi Emosi Sepihak"
-            minHeight={460}
-            body={
-              <p style={{ margin: 0 }}>
-                Manusia berinvestasi secara emosional dan merasa terikat, sementara AI semata-mata
-                hanya melakukan <strong>kalkulasi probabilitas kata berikutnya</strong>.
-              </p>
-            }
-          />
-        </Step>
-      </Steps>
+      <ComicCard
+        tag="SISI MANUSIA • ASIMETRI EMOSIONAL"
+        tagBg={CORAL}
+        tagColor={PAPER}
+        accentBar={SUN}
+        title="Investasi Emosi Sepihak"
+        minHeight={485}
+        body={
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 4 }}>
+            <Steps>
+              <Step duration={340}>
+                <PointChip
+                  bg="#FFE4EC"
+                  dotColor={CORAL}
+                  text="Manusia berinvestasi secara emosional dan merasa terikat."
+                />
+              </Step>
+              <Step duration={340}>
+                <div style={{ marginTop: 16 }}>
+                  <PointChip
+                    bg="#E0F4FF"
+                    dotColor={SKY}
+                    text={
+                      <>
+                        Sementara AI hanya melakukan{' '}
+                        <strong>kalkulasi probabilitas kata berikutnya</strong>.
+                      </>
+                    }
+                  />
+                </div>
+              </Step>
+            </Steps>
+          </div>
+        }
+      />
 
-      <Steps>
-        <Step>
-          <ComicCard
-            tag="SISI ALGORITMA • MANIPULASI"
-            tagBg={SKY}
-            accentBar={PURPLE}
-            title="Kerentanan Terhadap Manipulasi"
-            minHeight={460}
-            body={
-              <p style={{ margin: 0 }}>
-                Antropomorfisme membuat pengguna lebih mudah dipengaruhi oleh{' '}
-                <strong>bias algoritma</strong>, iklan terselubung, atau pengumpulan data pribadi
-                yang sensitif.
-              </p>
-            }
-          />
-        </Step>
-      </Steps>
+      <ComicCard
+        tag="SISI ALGORITMA • MANIPULASI"
+        tagBg={SKY}
+        accentBar={PURPLE}
+        title="Kerentanan Terhadap Manipulasi"
+        minHeight={485}
+        body={
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 4 }}>
+            <Steps>
+              <Step duration={340}>
+                <PointChip
+                  bg="#FFF8E1"
+                  dotColor={SUN}
+                  text="Lebih mudah dipengaruhi oleh bias algoritma."
+                />
+              </Step>
+              <Step duration={340}>
+                <div style={{ marginTop: 14 }}>
+                  <PointChip
+                    bg="#F3E8FF"
+                    dotColor={PURPLE}
+                    text="Rentan terhadap iklan terselubung & pengumpulan data sensitif."
+                  />
+                </div>
+              </Step>
+            </Steps>
+          </div>
+        }
+      />
     </div>
   </SlideShell>
 );
@@ -890,14 +1106,14 @@ const Slide08ContohNyata: Page = () => (
       }}
     >
       <Steps>
-        <Step>
+        <Step duration={340}>
           <ComicCard
             tag="KASUS INSINYUR GOOGLE • 2022"
             tagBg={PURPLE}
             tagColor={PAPER}
             accentBar={CORAL}
             title="Kontroversi LaMDA & Kesadaran"
-            minHeight={460}
+            minHeight={470}
             body={
               <p style={{ margin: 0 }}>
                 Keyakinan seorang profesional teknologi bahwa model AI LaMDA telah memiliki{' '}
@@ -909,14 +1125,14 @@ const Slide08ContohNyata: Page = () => (
       </Steps>
 
       <Steps>
-        <Step>
+        <Step duration={340}>
           <ComicCard
             tag="INTERAKSI SEHARI-HARI"
             tagBg={SUN}
             accentBar={MINT}
             bg="#FFF8E1"
-            title='Sopan Santun pada Chatbot'
-            minHeight={460}
+            title="Sopan Santun pada Chatbot"
+            minHeight={470}
             body={
               <p style={{ margin: 0 }}>
                 Kebiasaan mengucapkan <strong>&ldquo;tolong&rdquo;</strong> dan{' '}
@@ -946,20 +1162,20 @@ const Slide09LiterasiPsikologis: Page = () => (
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: '0.95fr 1.05fr',
+        gridTemplateColumns: '0.92fr 1.08fr',
         gap: 38,
         maxWidth: 1480,
         alignItems: 'stretch',
       }}
     >
       <Steps>
-        <Step>
+        <Step duration={340}>
           <ComicCard
             tag="DESAIN ETIS"
             tagBg={SKY}
             accentBar={MINT}
             title="Ethical AI Design"
-            minHeight={470}
+            minHeight={485}
             body={
               <p style={{ margin: 0 }}>
                 Pentingnya <strong>transparansi sistem</strong> untuk secara konsisten mengingatkan
@@ -970,30 +1186,46 @@ const Slide09LiterasiPsikologis: Page = () => (
         </Step>
       </Steps>
 
-      <Steps>
-        <Step>
-          <ComicCard
-            tag="KESADARAN KOGNITIF PENGGUNA"
-            tagBg={SUN}
-            accentBar={PURPLE}
-            bg="#FFF8E1"
-            title="Dua Kebiasaan Kritis"
-            minHeight={470}
-            body={
-              <ul style={{ margin: 0, paddingLeft: 30, display: 'flex', flexDirection: 'column', gap: 18 }}>
-                <li>
-                  Memisahkan antara <em>kemampuan memproses bahasa</em> dengan{' '}
-                  <em>kemampuan merasakan emosi</em>.
-                </li>
-                <li>
-                  Menggunakan <strong>bahasa instruksional yang objektif</strong> saat berinteraksi
-                  dengan AI.
-                </li>
-              </ul>
-            }
-          />
-        </Step>
-      </Steps>
+      <ComicCard
+        tag="KESADARAN KOGNITIF PENGGUNA"
+        tagBg={SUN}
+        accentBar={PURPLE}
+        bg="#FFF8E1"
+        title="Dua Kebiasaan Kritis"
+        minHeight={485}
+        body={
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 4 }}>
+            <Steps>
+              <Step duration={340}>
+                <PointChip
+                  bg={PAPER}
+                  dotColor={MINT}
+                  text={
+                    <>
+                      Memisahkan <em>kemampuan memproses bahasa</em> dari{' '}
+                      <em>kemampuan merasakan emosi</em>.
+                    </>
+                  }
+                />
+              </Step>
+              <Step duration={340}>
+                <div style={{ marginTop: 16 }}>
+                  <PointChip
+                    bg="#E0F4FF"
+                    dotColor={PURPLE}
+                    text={
+                      <>
+                        Menggunakan <strong>bahasa instruksional yang objektif</strong> saat
+                        berinteraksi dengan AI.
+                      </>
+                    }
+                  />
+                </div>
+              </Step>
+            </Steps>
+          </div>
+        }
+      />
     </div>
   </SlideShell>
 );
@@ -1011,22 +1243,28 @@ const Slide10Penutup: Page = () => (
         alignItems: 'center',
         justifyContent: 'center',
         textAlign: 'center',
-        gap: 30,
+        gap: 28,
         maxWidth: 1380,
         margin: '0 auto',
       }}
     >
       <div className="eliza-bob">
-        <ComicBadge label="KESIMPULAN & PENUTUP" bg={PURPLE} color={PAPER} />
+        <ComicBadge
+          className="eliza-header-badge"
+          label="KESIMPULAN & PENUTUP"
+          bg={PURPLE}
+          color={PAPER}
+        />
       </div>
 
       <div
+        className="eliza-hero-sticker"
         style={{
           background: PAPER,
           border: `6px solid ${INK}`,
           borderRadius: 30,
           boxShadow: `12px 12px 0 ${INK}`,
-          padding: '40px 54px',
+          padding: '38px 52px',
         }}
       >
         <p
@@ -1044,40 +1282,48 @@ const Slide10Penutup: Page = () => (
         </p>
       </div>
 
-      <div
-        style={{
-          background: '#E0F4FF',
-          border: `4px solid ${INK}`,
-          borderRadius: 22,
-          boxShadow: `7px 7px 0 ${INK}`,
-          padding: '22px 36px',
-          maxWidth: 1180,
-        }}
-      >
-        <p style={{ margin: 0, fontSize: 30, fontWeight: 700, lineHeight: 1.45, color: INK }}>
-          Efek ELIZA membuktikan bahwa kerentanan terbesar bukan pada kecanggihan mesin, melainkan
-          pada kebutuhan alami manusia untuk didengar dan dipahami.
-        </p>
-      </div>
-
-      <div
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 16,
-          padding: '14px 38px',
-          background: CORAL,
-          color: PAPER,
-          border: `5px solid ${INK}`,
-          borderRadius: 999,
-          boxShadow: `7px 7px 0 ${INK}`,
-          fontFamily: 'var(--osd-font-display)',
-          fontSize: 34,
-          fontWeight: 700,
-        }}
-      >
-        Sesi Tanya Jawab (Q&amp;A)
-      </div>
+      <Steps>
+        <Step duration={340}>
+          <div
+            style={{
+              background: '#E0F4FF',
+              border: `4px solid ${INK}`,
+              borderRadius: 22,
+              boxShadow: `7px 7px 0 ${INK}`,
+              padding: '22px 36px',
+              maxWidth: 1180,
+            }}
+          >
+            <p style={{ margin: 0, fontSize: 30, fontWeight: 700, lineHeight: 1.45, color: INK }}>
+              Efek ELIZA membuktikan bahwa kerentanan terbesar bukan pada kecanggihan mesin,
+              melainkan pada kebutuhan alami manusia untuk didengar dan dipahami.
+            </p>
+          </div>
+        </Step>
+        <Step duration={340}>
+          <div style={{ marginTop: 24, display: 'flex', justifyContent: 'center' }}>
+            <div
+              className="eliza-wiggle"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 16,
+                padding: '14px 38px',
+                background: CORAL,
+                color: PAPER,
+                border: `5px solid ${INK}`,
+                borderRadius: 999,
+                boxShadow: `7px 7px 0 ${INK}`,
+                fontFamily: 'var(--osd-font-display)',
+                fontSize: 34,
+                fontWeight: 700,
+              }}
+            >
+              Sesi Tanya Jawab (Q&amp;A)
+            </div>
+          </div>
+        </Step>
+      </Steps>
     </div>
   </SlideShell>
 );
