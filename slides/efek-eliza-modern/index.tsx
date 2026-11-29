@@ -84,33 +84,26 @@ const PURPLE = '#9B5DE5';
 const MINT = '#2EC4B6';
 const MUTED = '#3F3F57';
 
-// Tasteful single-DNA page transitions (Rise house default + Settle cover)
+// Sequential dip-through-background transition: outgoing slide fades out
+// completely before incoming slide enters (no overlapping double-exposure).
 const EASE_OUT = 'cubic-bezier(0, 0, 0.2, 1)';
 const EASE_IN = 'cubic-bezier(0.4, 0, 1, 1)';
-const HOLD: Keyframe[] = [{ opacity: 1 }, { opacity: 1 }];
 
 export const transition: SlideTransition = {
-  duration: 260,
-  exit: { duration: 260, easing: EASE_IN, keyframes: HOLD },
-  enter: {
-    duration: 260,
-    easing: EASE_OUT,
-    keyframes: [
-      { opacity: 0, transform: 'translateY(8px)' },
-      { opacity: 1, transform: 'translateY(0)' },
-    ],
+  duration: 370,
+  throughBackground: true,
+  exit: {
+    duration: 160,
+    easing: EASE_IN,
+    keyframes: [{ opacity: 1 }, { opacity: 0 }],
   },
-};
-
-const coverTransition: SlideTransition = {
-  duration: 280,
-  exit: { duration: 280, easing: EASE_IN, keyframes: HOLD },
   enter: {
-    duration: 280,
+    duration: 200,
+    delay: 170,
     easing: EASE_OUT,
     keyframes: [
-      { opacity: 0, transform: 'translateY(10px)', filter: 'blur(3px)' },
-      { opacity: 1, transform: 'translateY(0)', filter: 'blur(0)' },
+      { opacity: 0, transform: 'translateY(6px)' },
+      { opacity: 1, transform: 'translateY(0)' },
     ],
   },
 };
@@ -436,7 +429,6 @@ const Slide01Cover: Page = () => (
     </div>
   </SlideShell>
 );
-Slide01Cover.transition = coverTransition;
 
 // ============================================================================
 // SLIDE 2 — Latar Belakang: Kilas Balik ke Tahun 1966
