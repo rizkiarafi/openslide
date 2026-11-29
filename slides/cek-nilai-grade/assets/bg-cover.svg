@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" fill="none">
+  <defs>
+    <pattern id="dots" width="48" height="48" patternUnits="userSpaceOnUse">
+      <circle cx="24" cy="24" r="1.8" fill="#2f6db5" fill-opacity="0.16" />
+    </pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#dots)" />
+
+  <!-- Concentric rings, bottom-left -->
+  <g stroke="#2f6db5" stroke-width="2" stroke-opacity="0.12">
+    <circle cx="0" cy="1080" r="200" />
+    <circle cx="0" cy="1080" r="320" stroke-dasharray="10 8" />
+    <circle cx="0" cy="1080" r="440" />
+    <circle cx="0" cy="1080" r="560" stroke-dasharray="14 10" />
+  </g>
+
+  <!-- Staircase of grade steps, bottom-right -->
+  <g stroke="#17233b" stroke-width="2" stroke-opacity="0.1" stroke-linejoin="round">
+    <path d="M1180 1080 V960 H1320 V840 H1460 V720 H1600 V600 H1740 V480 H1920" />
+    <path d="M1240 1080 V1020 H1380 V900 H1520 V780 H1660 V660 H1800 V540 H1920" />
+  </g>
+  <g fill="#f2b705" fill-opacity="0.35">
+    <circle cx="1320" cy="960" r="6" />
+    <circle cx="1460" cy="840" r="6" />
+    <circle cx="1600" cy="720" r="6" />
+    <circle cx="1740" cy="600" r="6" />
+  </g>
+
+  <!-- Faint code glyphs -->
+  <g font-family="ui-monospace, Consolas, monospace" font-weight="700" fill="#17233b" fill-opacity="0.05">
+    <text x="90" y="240" font-size="120">&gt;=</text>
+    <text x="1020" y="140" font-size="96">elif</text>
+    <text x="760" y="1010" font-size="110">{ }</text>
+  </g>
+
+  <rect width="1920" height="1080" filter="url(#grain)" opacity="0.06" />
+</svg>
