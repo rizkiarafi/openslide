@@ -1,9 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
   <defs>
+<<<<<<< HEAD
     <pattern id="dots-sky" width="26" height="26" patternUnits="userSpaceOnUse">
       <circle cx="8" cy="8" r="4.2" fill="#38BDF8" opacity="0.20"/>
     </pattern>
   </defs>
+=======
+    <pattern id="dots-dark" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="3.5" fill="#14141F" opacity="0.08"/>
+    </pattern>
+    <pattern id="dots-coral" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="4.2" fill="#FF4D6D" opacity="0.16"/>
+    </pattern>
+    <pattern id="dots-sky" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="4.2" fill="#38BDF8" opacity="0.20"/>
+    </pattern>
+    <pattern id="dots-purple" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="4.2" fill="#9B5DE5" opacity="0.16"/>
+    </pattern>
+    <pattern id="dots-mint" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="4.2" fill="#2EC4B6" opacity="0.18"/>
+    </pattern>
+    <pattern id="dots-sun" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="4.5" fill="#FFD43B" opacity="0.32"/>
+    </pattern>
+    
+  </defs>
+  
+>>>>>>> ba06958 (Add some ppts)
   <rect width="1920" height="1080" fill="#E0F4FF"/>
   <polygon points="960,540 2660.0,540.0 2640.7,795.4" fill="#BAE6FD" opacity="0.45"/>
   <polygon points="960,540 2576.8,1065.3 2479.5,1302.3" fill="#BAE6FD" opacity="0.45"/>
@@ -26,10 +50,19 @@
   <polygon points="960,540 2335.3,-459.2 2469.8,-241.3" fill="#BAE6FD" opacity="0.45"/>
   <polygon points="960,540 2576.8,14.7 2637.4,263.5" fill="#BAE6FD" opacity="0.45"/>
   <rect width="1920" height="1080" fill="url(#dots-sky)"/>
+<<<<<<< HEAD
+=======
+  <!-- Top-right & bottom-left framing shapes -->
+>>>>>>> ba06958 (Add some ppts)
   <circle cx="1860" cy="80" r="150" fill="#FFD43B" stroke="#14141F" stroke-width="6"/>
   <circle cx="1860" cy="80" r="90" fill="#FF4D6D" stroke="#14141F" stroke-width="5"/>
   <polygon points="0,840 260,1080 0,1080" fill="#9B5DE5" stroke="#14141F" stroke-width="6"/>
   <polygon points="0,930 160,1080 0,1080" fill="#2EC4B6" stroke="#14141F" stroke-width="6"/>
+<<<<<<< HEAD
+=======
+
+  <!-- Decorative Cartoon Brain + Typing Bubbles in bottom-right corner -->
+>>>>>>> ba06958 (Add some ppts)
   <g transform="translate(1595, 795)">
     <ellipse cx="140" cy="125" rx="135" ry="96" fill="#FF8FAB" stroke="#14141F" stroke-width="7"/>
     <circle cx="66" cy="95" r="56" fill="#FF8FAB" stroke="#14141F" stroke-width="7"/>
@@ -37,6 +70,7 @@
     <circle cx="218" cy="100" r="52" fill="#FF8FAB" stroke="#14141F" stroke-width="7"/>
     <circle cx="96" cy="158" r="50" fill="#FF8FAB" stroke="#14141F" stroke-width="7"/>
     <circle cx="184" cy="158" r="50" fill="#FF8FAB" stroke="#14141F" stroke-width="7"/>
+<<<<<<< HEAD
     <path d="M 75 110 Q 110 85 135 115 T 195 110" fill="none" stroke="#14141F" stroke-width="6" stroke-linecap="round"/>
     <path d="M 95 155 Q 140 135 180 160" fill="none" stroke="#14141F" stroke-width="6" stroke-linecap="round"/>
     <polygon points="142.0,-46.0 150.5,-24.5 172.0,-16.0 150.5,-7.5 142.0,14.0 133.5,-7.5 112.0,-16.0 133.5,-24.5" fill="#FFD43B" stroke="#14141F" stroke-width="4" stroke-linejoin="round"/>
@@ -51,8 +85,33 @@
     <circle cx="1775.5" cy="666.0" r="9" fill="#14141F"/>
   </g>
   <polygon points="159.3,901.5 159.7,922.9 180.0,930.0 159.7,937.1 159.3,958.5 146.3,941.4 125.7,947.6 138.0,930.0 125.7,912.4 146.3,918.6" fill="#FFD43B" stroke="#14141F" stroke-width="4" stroke-linejoin="round"/>
+=======
+    <!-- Brain squiggles -->
+    <path d="M 75 110 Q 110 85 135 115 T 195 110" fill="none" stroke="#14141F" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 95 155 Q 140 135 180 160" fill="none" stroke="#14141F" stroke-width="6" stroke-linecap="round"/>
+    <!-- Sparks -->
+    <polygon points="142.0,-46.0 150.5,-24.5 172.0,-16.0 150.5,-7.5 142.0,14.0 133.5,-7.5 112.0,-16.0 133.5,-24.5" fill="#FFD43B" stroke="#14141F" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+  <g>
+      <rect x="1667" y="627" width="175" height="92" rx="26" fill="#14141F"/>
+      <rect x="1660" y="620" width="175" height="92" rx="26" fill="#FFFDF5" stroke="#14141F" stroke-width="5"/>
+      <path d="M 1696 712 L 1674 742 L 1734 712" fill="#FFFDF5" stroke="#14141F" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="1680" y="706" width="135" height="9" fill="#FFFDF5"/>
+      
+        <circle cx="1719.5" cy="666.0" r="9" fill="#14141F"/>
+        <circle cx="1747.5" cy="666.0" r="9" fill="#14141F"/>
+        <circle cx="1775.5" cy="666.0" r="9" fill="#14141F"/>
+    </g>
+  <polygon points="159.3,901.5 159.7,922.9 180.0,930.0 159.7,937.1 159.3,958.5 146.3,941.4 125.7,947.6 138.0,930.0 125.7,912.4 146.3,918.6" fill="#FFD43B" stroke="#14141F" stroke-width="4" stroke-linejoin="round"/>
+  
+>>>>>>> ba06958 (Add some ppts)
   <rect x="22" y="22" width="1876" height="1036" rx="34" fill="none" stroke="#14141F" stroke-width="6"/>
   <circle cx="72" cy="72" r="14" fill="#38BDF8" stroke="#14141F" stroke-width="4"/>
   <circle cx="114" cy="72" r="14" fill="#9B5DE5" stroke="#14141F" stroke-width="4"/>
   <circle cx="156" cy="72" r="14" fill="#FFD43B" stroke="#14141F" stroke-width="4"/>
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> ba06958 (Add some ppts)
 </svg>

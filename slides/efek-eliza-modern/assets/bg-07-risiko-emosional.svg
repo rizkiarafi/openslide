@@ -1,16 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
   <defs>
+<<<<<<< HEAD
+=======
+    <pattern id="dots-dark" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="3.5" fill="#14141F" opacity="0.08"/>
+    </pattern>
+>>>>>>> ba06958 (Add some ppts)
     <pattern id="dots-coral" width="26" height="26" patternUnits="userSpaceOnUse">
       <circle cx="8" cy="8" r="4.2" fill="#FF4D6D" opacity="0.16"/>
     </pattern>
     <pattern id="dots-sky" width="26" height="26" patternUnits="userSpaceOnUse">
       <circle cx="8" cy="8" r="4.2" fill="#38BDF8" opacity="0.20"/>
     </pattern>
+<<<<<<< HEAD
   </defs>
+=======
+    <pattern id="dots-purple" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="4.2" fill="#9B5DE5" opacity="0.16"/>
+    </pattern>
+    <pattern id="dots-mint" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="4.2" fill="#2EC4B6" opacity="0.18"/>
+    </pattern>
+    <pattern id="dots-sun" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="4.5" fill="#FFD43B" opacity="0.32"/>
+    </pattern>
+    
+  </defs>
+  
+  <!-- Split Background -->
+>>>>>>> ba06958 (Add some ppts)
   <rect x="0" y="0" width="960" height="1080" fill="#FFE4EC"/>
   <rect x="960" y="0" width="960" height="1080" fill="#E0F2FE"/>
   <rect x="0" y="0" width="960" height="1080" fill="url(#dots-coral)"/>
   <rect x="960" y="0" width="960" height="1080" fill="url(#dots-sky)"/>
+<<<<<<< HEAD
   <polyline points="960,0 932,180 988,360 932,540 988,720 932,900 960,1080" fill="none" stroke="#14141F" stroke-width="8" stroke-linejoin="round"/>
   <polyline points="960,0 932,180 988,360 932,540 988,720 932,900 960,1080" fill="none" stroke="#FFD43B" stroke-width="3" stroke-linejoin="round"/>
   <g transform="translate(115,920) rotate(-14) scale(1.55)">
@@ -36,8 +59,53 @@
     <circle cx="1820" cy="175" r="20.7" fill="#FFFDF5" stroke="#14141F" stroke-width="5"/>
   </g>
   <polygon points="1675.0,829.0 1683.5,846.5 1701.0,855.0 1683.5,863.5 1675.0,881.0 1666.5,863.5 1649.0,855.0 1666.5,846.5" fill="#2EC4B6" stroke="#14141F" stroke-width="4" stroke-linejoin="round"/>
+=======
+
+  <!-- Jagged Comic Lightning Divider down center -->
+  <polyline points="960,0 932,180 988,360 932,540 988,720 932,900 960,1080"
+            fill="none" stroke="#14141F" stroke-width="8" stroke-linejoin="round"/>
+  <polyline points="960,0 932,180 988,360 932,540 988,720 932,900 960,1080"
+            fill="none" stroke="#FFD43B" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Left Emotional Hearts Motifs -->
+  <g transform="translate(115,920) rotate(-14) scale(1.55)">
+      <path d="M0 14 C-18 -2 -34 -20 -18 -34 C-6 -44 0 -28 0 -24 C0 -28 6 -44 18 -34 C34 -20 18 -2 0 14 Z"
+            fill="#FF4D6D" stroke="#14141F" stroke-width="3.23" stroke-linejoin="round"/>
+    </g>
+  <g transform="translate(205,985) rotate(12) scale(1.05)">
+      <path d="M0 14 C-18 -2 -34 -20 -18 -34 C-6 -44 0 -28 0 -24 C0 -28 6 -44 18 -34 C34 -20 18 -2 0 14 Z"
+            fill="#FFD43B" stroke="#14141F" stroke-width="4.76" stroke-linejoin="round"/>
+    </g>
+  <g transform="translate(95,220) rotate(16) scale(0.95)">
+      <path d="M0 14 C-18 -2 -34 -20 -18 -34 C-6 -44 0 -28 0 -24 C0 -28 6 -44 18 -34 C34 -20 18 -2 0 14 Z"
+            fill="#FF4D6D" stroke="#14141F" stroke-width="5.26" stroke-linejoin="round"/>
+    </g>
+  <polygon points="228.9,837.3 233.3,856.4 252.6,860.1 235.8,870.3 238.1,889.7 223.3,876.9 205.5,885.1 213.2,867.1 199.8,852.7 219.4,854.4" fill="#9B5DE5" stroke="#14141F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Right Algorithmic Gears Motifs -->
+  <g>
+      <polygon points="1859.6,928.7 1878.1,943.9 1869.0,962.7 1845.6,957.4 1835.6,967.0 1840.1,990.6 1821.0,999.1 1806.5,980.0 1792.7,981.0 1780.9,1001.9 1760.9,996.1 1762.0,972.2 1750.8,964.0 1728.4,972.5 1716.7,955.2 1733.0,937.6 1729.6,924.2 1707.0,916.2 1709.2,895.5 1733.0,892.4 1739.0,880.0 1726.8,859.4 1741.8,844.9 1762.0,857.8 1774.6,852.2 1778.5,828.6 1799.3,827.1 1806.5,850.0 1819.7,853.8 1837.9,838.2 1854.8,850.4 1845.6,872.6 1853.3,884.0 1877.3,883.8 1882.3,904.0 1861.0,915.0" fill="#38BDF8" stroke="#14141F" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="1795" cy="915" r="29.7" fill="#FFFDF5" stroke="#14141F" stroke-width="5"/>
+    </g>
+  <g>
+      <polygon points="1711.5,1001.3 1720.7,1013.7 1711.6,1024.7 1697.7,1018.0 1689.3,1022.3 1687.1,1037.6 1672.7,1039.0 1667.7,1024.3 1658.7,1021.5 1646.3,1030.7 1635.3,1021.6 1642.0,1007.7 1637.7,999.3 1622.4,997.1 1621.0,982.7 1635.7,977.7 1638.5,968.7 1629.3,956.3 1638.4,945.3 1652.3,952.0 1660.7,947.7 1662.9,932.4 1677.3,931.0 1682.3,945.7 1691.3,948.5 1703.7,939.3 1714.7,948.4 1708.0,962.3 1712.3,970.7 1727.6,972.9 1729.0,987.3 1714.3,992.3" fill="#FFD43B" stroke="#14141F" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="1675" cy="985" r="18.0" fill="#FFFDF5" stroke="#14141F" stroke-width="5"/>
+    </g>
+  <g>
+      <polygon points="1865.8,179.0 1880.4,189.1 1874.5,204.5 1857.0,202.4 1849.6,210.2 1852.8,227.6 1837.7,234.4 1826.8,220.5 1816.0,220.8 1805.9,235.4 1790.5,229.5 1792.6,212.0 1784.8,204.6 1767.4,207.8 1760.6,192.7 1774.5,181.8 1774.2,171.0 1759.6,160.9 1765.5,145.5 1783.0,147.6 1790.4,139.8 1787.2,122.4 1802.3,115.6 1813.2,129.5 1824.0,129.2 1834.1,114.6 1849.5,120.5 1847.4,138.0 1855.2,145.4 1872.6,142.2 1879.4,157.3 1865.5,168.2" fill="#9B5DE5" stroke="#14141F" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="1820" cy="175" r="20.7" fill="#FFFDF5" stroke="#14141F" stroke-width="5"/>
+    </g>
+  <polygon points="1675.0,829.0 1683.5,846.5 1701.0,855.0 1683.5,863.5 1675.0,881.0 1666.5,863.5 1649.0,855.0 1666.5,846.5" fill="#2EC4B6" stroke="#14141F" stroke-width="4" stroke-linejoin="round"/>
+
+  
+>>>>>>> ba06958 (Add some ppts)
   <rect x="22" y="22" width="1876" height="1036" rx="34" fill="none" stroke="#14141F" stroke-width="6"/>
   <circle cx="72" cy="72" r="14" fill="#FF4D6D" stroke="#14141F" stroke-width="4"/>
   <circle cx="114" cy="72" r="14" fill="#38BDF8" stroke="#14141F" stroke-width="4"/>
   <circle cx="156" cy="72" r="14" fill="#FFD43B" stroke="#14141F" stroke-width="4"/>
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> ba06958 (Add some ppts)
 </svg>

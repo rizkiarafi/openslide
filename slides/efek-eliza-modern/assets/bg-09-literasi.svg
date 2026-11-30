@@ -1,9 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
   <defs>
+<<<<<<< HEAD
     <pattern id="dots-sky" width="26" height="26" patternUnits="userSpaceOnUse">
       <circle cx="8" cy="8" r="4.2" fill="#38BDF8" opacity="0.20"/>
     </pattern>
   </defs>
+=======
+    <pattern id="dots-dark" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="3.5" fill="#14141F" opacity="0.08"/>
+    </pattern>
+    <pattern id="dots-coral" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="4.2" fill="#FF4D6D" opacity="0.16"/>
+    </pattern>
+    <pattern id="dots-sky" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="4.2" fill="#38BDF8" opacity="0.20"/>
+    </pattern>
+    <pattern id="dots-purple" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="4.2" fill="#9B5DE5" opacity="0.16"/>
+    </pattern>
+    <pattern id="dots-mint" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="4.2" fill="#2EC4B6" opacity="0.18"/>
+    </pattern>
+    <pattern id="dots-sun" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="4.5" fill="#FFD43B" opacity="0.32"/>
+    </pattern>
+    
+  </defs>
+  
+>>>>>>> ba06958 (Add some ppts)
   <rect width="1920" height="1080" fill="#E4F7FF"/>
   <polygon points="160,160 2160.0,160.0 2132.0,493.5" fill="#CCF0FF" opacity="0.55"/>
   <polygon points="160,160 2039.4,844.0 1899.0,1147.9" fill="#CCF0FF" opacity="0.55"/>
@@ -24,22 +48,48 @@
   <polygon points="160,160 1692.1,-1125.6 1885.0,-852.1" fill="#CCF0FF" opacity="0.55"/>
   <polygon points="160,160 2039.4,-524.0 2127.1,-201.0" fill="#CCF0FF" opacity="0.55"/>
   <rect width="1920" height="1080" fill="url(#dots-sky)"/>
+<<<<<<< HEAD
+=======
+  <!-- Uplifting geometric pop shapes -->
+>>>>>>> ba06958 (Add some ppts)
   <polygon points="1580,0 1920,0 1920,260" fill="#2EC4B6" stroke="#14141F" stroke-width="6"/>
   <polygon points="1720,0 1920,0 1920,155" fill="#FFD43B" stroke="#14141F" stroke-width="6"/>
   <circle cx="80" cy="1010" r="145" fill="#FFD43B" stroke="#14141F" stroke-width="6"/>
   <circle cx="80" cy="1010" r="80" fill="#2EC4B6" stroke="#14141F" stroke-width="5"/>
+<<<<<<< HEAD
   <g transform="translate(1655, 715)">
     <path d="M 105 16 L 200 54 V 142 C 200 208 156 254 105 278 C 54 254 10 208 10 142 V 54 Z" fill="#14141F" transform="translate(12,12)"/>
     <path d="M 105 16 L 200 54 V 142 C 200 208 156 254 105 278 C 54 254 10 208 10 142 V 54 Z" fill="#2EC4B6" stroke="#14141F" stroke-width="7" stroke-linejoin="round"/>
     <path d="M 105 42 L 176 70 V 138 C 176 190 144 226 105 246 C 66 226 34 190 34 138 V 70 Z" fill="#FFD43B" stroke="#14141F" stroke-width="5" stroke-linejoin="round"/>
+=======
+
+  <!-- Cartoon Superhero Shield with Lightbulb bottom-right -->
+  <g transform="translate(1655, 715)">
+    <path d="M 105 16 L 200 54 V 142 C 200 208 156 254 105 278 C 54 254 10 208 10 142 V 54 Z"
+          fill="#14141F" transform="translate(12,12)"/>
+    <path d="M 105 16 L 200 54 V 142 C 200 208 156 254 105 278 C 54 254 10 208 10 142 V 54 Z"
+          fill="#2EC4B6" stroke="#14141F" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M 105 42 L 176 70 V 138 C 176 190 144 226 105 246 C 66 226 34 190 34 138 V 70 Z"
+          fill="#FFD43B" stroke="#14141F" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Lightbulb inside shield -->
+>>>>>>> ba06958 (Add some ppts)
     <circle cx="105" cy="126" r="36" fill="#FFFDF5" stroke="#14141F" stroke-width="6"/>
     <rect x="89" y="160" width="32" height="22" rx="6" fill="#9B5DE5" stroke="#14141F" stroke-width="5"/>
     <path d="M 94 128 L 105 114 L 116 128" fill="none" stroke="#FF4D6D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <polygon points="1622.8,726.0 1624.3,747.4 1645.0,753.4 1625.1,761.5 1625.8,783.0 1611.9,766.6 1591.7,773.9 1603.0,755.6 1589.8,738.7 1610.7,743.8" fill="#FF4D6D" stroke="#14141F" stroke-width="4" stroke-linejoin="round"/>
   <polygon points="1845.0,684.0 1852.8,702.2 1871.0,710.0 1852.8,717.8 1845.0,736.0 1837.2,717.8 1819.0,710.0 1837.2,702.2" fill="#9B5DE5" stroke="#14141F" stroke-width="4" stroke-linejoin="round"/>
+<<<<<<< HEAD
+=======
+  
+>>>>>>> ba06958 (Add some ppts)
   <rect x="22" y="22" width="1876" height="1036" rx="34" fill="none" stroke="#14141F" stroke-width="6"/>
   <circle cx="72" cy="72" r="14" fill="#2EC4B6" stroke="#14141F" stroke-width="4"/>
   <circle cx="114" cy="72" r="14" fill="#9B5DE5" stroke="#14141F" stroke-width="4"/>
   <circle cx="156" cy="72" r="14" fill="#FFD43B" stroke="#14141F" stroke-width="4"/>
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> ba06958 (Add some ppts)
 </svg>
