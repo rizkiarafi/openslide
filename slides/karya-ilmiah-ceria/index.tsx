@@ -464,16 +464,7 @@ const Cover: Page = () => (
     </div>
     <div
       className="kic-pop-3"
-      style={{
-        marginTop: 20,
-        display: 'flex',
-        gap: 40,
-        background: yellow,
-        border,
-        borderRadius: 24,
-        boxShadow: shadowSm,
-        padding: '22px 36px',
-      }}
+      style={{ marginTop: 20, display: 'flex', gap: 40, background: yellow, border: border, borderRadius: 24, boxShadow: shadowSm, padding: '22px 36px', translate: '0px 373.16px' }}
     >
       <IdField label="Nama" color={pink} />
       <IdField label="NIM" color={green} />
